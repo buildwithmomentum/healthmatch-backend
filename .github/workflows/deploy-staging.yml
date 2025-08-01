@@ -1,0 +1,27 @@
+name: Deploy to Railway (Staging)
+
+on:
+  push:
+    branches: [staging]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    container: ghcr.io/railwayapp/cli:latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          SVC_ID: ${{ secrets.SVC_ID }}
+        run: |
+          railway up --detach --service $SVC_ID
+          railway status  
+
+      - name: Deployment Success
+        if: success()
+        run: |
+          echo "✅ Successfully deployed to Railway staging environment"
+          echo "🚀 Application should be running with latest migrations applied"

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+**/*.DS_Store
+misc/postgres-data/
+misc/pgadmin-data/
+venv/
+.venv/
+letsencrypt/
+.python-version
+.env
